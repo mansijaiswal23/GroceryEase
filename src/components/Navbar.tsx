@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ShoppingCart, User, MapPin, Menu, X } from "lucide-react";
+import {  MapPin, Menu, X } from "lucide-react";
+import { RiUserFill,RiShoppingBag4Fill   } from '@remixicon/react';
+
 import { useCart } from "../../src/context/CartContext";
 import SearchBar from "../../src/components/SearchBar";
 
 const Navbar = () => {
   const { totalItems, setIsCartOpen } = useCart();
-  const [showSearch, setShowSearch] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -39,19 +40,22 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <button onClick={() => setShowSearch(!showSearch)} className="md:hidden p-2 rounded-xl hover:bg-muted transition-colors">
-              <Search className="w-5 h-5" />
-            </button>
-            
-            <Link to="/dashboard" className="p-2 rounded-xl hover:bg-muted transition-colors hidden sm:flex">
-              <User className="w-5 h-5" />
+            {/* User / Login — visible on all screen sizes */}
+            <Link
+              to="/dashboard"
+              className="flex items-center gap-1.5 p-2 rounded-xl hover:bg-muted transition-colors"
+            >
+              <RiUserFill   className="w-5 h-5" />
+              <span className="text-sm font-medium">Login</span>
             </Link>
 
+            {/* Cart — visible on all screen sizes */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2 rounded-xl hover:bg-muted transition-colors"
+              className="relative flex items-center gap-1.5 p-2 rounded-xl hover:bg-muted transition-colors"
             >
-              <ShoppingCart className="w-5 h-5" />
+              <RiShoppingBag4Fill   className="w-5 h-5" />
+              <span className="text-sm font-medium">My Cart</span>
               <AnimatePresence>
                 {totalItems > 0 && (
                   <motion.span
@@ -66,24 +70,14 @@ const Navbar = () => {
               </AnimatePresence>
             </button>
 
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 rounded-xl hover:bg-muted transition-colors">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-xl hover:bg-muted transition-colors"
+            >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
-
-        <AnimatePresence>
-          {showSearch && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="md:hidden overflow-hidden px-4 pb-3"
-            >
-              <SearchBar />
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.header>
 
       {/* Mobile bottom nav */}

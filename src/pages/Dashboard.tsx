@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Package, MapPin, RotateCcw, Crown } from "lucide-react";
-// import { Link } from "react-router-dom";
 import { products } from "@/data/mockData";
 import { useCart } from "@/context/CartContext";
 
@@ -28,7 +27,7 @@ const Dashboard = () => {
           </div>
           <div>
             <h1 className="font-display text-xl font-bold">Hi, Alex!</h1>
-            <p className="text-sm text-muted-foreground">QuickCart member since Jan 2026</p>
+            <p className="text-sm text-muted-foreground">GrocerEase member since Jan 2026</p>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 bg-accent/50 rounded-xl p-3">
@@ -91,7 +90,7 @@ const Dashboard = () => {
         <h2 className="font-display text-xl font-bold mb-4">Buy Again</h2>
         <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-2">
           {products.slice(0, 6).map(product => (
-            <div key={product.id} className="min-w-[160px] shrink-0 glass-card p-3 text-center space-y-2">
+            <div key={product.id} className="min-w-40 shrink-0 glass-card p-3 text-center space-y-2">
               <img src={product.image} alt={product.name} className="w-16 h-16 rounded-xl object-cover mx-auto" />
               <p className="text-xs font-medium line-clamp-1">{product.name}</p>
               <motion.button
