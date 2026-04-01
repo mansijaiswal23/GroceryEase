@@ -14,6 +14,8 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
+import GroceryKitchen from "@/pages/GroceryKitchen";
+
 
 const queryClient = new QueryClient();
 
@@ -34,6 +36,8 @@ const App = () => (
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="*" element={<NotFound />} />
+            <Route path="/grocery" element={<GroceryKitchen />} />
+
           </Routes>
           <Footer />
         </BrowserRouter>

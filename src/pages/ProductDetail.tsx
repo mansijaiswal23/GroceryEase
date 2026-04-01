@@ -117,7 +117,7 @@ const ProductDetail = () => {
               <h3 className="font-display font-bold text-sm mb-3">Frequently Bought Together</h3>
               <div className="flex gap-3 overflow-x-auto scrollbar-hide">
                 {boughtTogether.map(p => (
-                  <div key={p.id} className="min-w-[140px] max-w-[160px] shrink-0">
+                  <div key={p.id} className="min-w-35 max-w-40 shrink-0">
                     <ProductCard product={p} />
                   </div>
                 ))}

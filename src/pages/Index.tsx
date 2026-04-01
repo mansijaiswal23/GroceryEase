@@ -18,6 +18,7 @@ import SectionHeader from "@/components/SectionHeader";
 import SearchBar from "@/components/SearchBar";
 import freshFruit from "@/assets/images/fresh.jfif";
 import milk from "@/assets/images/milk.jfif";
+import banner from "@/assets/images/banner.png";
 
 const banners = [
   {
@@ -54,46 +55,70 @@ const Index = () => {
     <div className="pb-24 md:pb-8">
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden"
-        style={{ background: "var(--gradient-hero)" }}
-      >
-        <div className="container py-6 md:py-10 lg:py-16 mt-0 md:mt-4 lg:-mt-12 mb-0 md:mb-4 lg:-mb-16">
-          <div className="max-w-2xl space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 bg-primary/10 text-primary text-sm font-semibold px-4 py-1.5 rounded-full"
-            >
-              <Zap className="w-4 h-4" /> Delivery in 10 minutes
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="font-display text-3xl md:text-5xl font-bold leading-tight -mt-4"
-            >
-              Groceries delivered{" "}
-              <span className="gradient-text -mt-4">faster than ever</span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-[11px] sm:text-xs md:text-sm lg:text-base text-muted-foreground max-w-sm leading-snug mt-2"
-            >
-              Fresh products, daily essentials, and more — at your door in minutes.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="max-w-md md:hidden"
-            >
-              <SearchBar />
-            </motion.div>
-          </div>
+  className="relative overflow-hidden w-full"
+  style={{ background: "var(--gradient-hero)" }}
+>
+  <div className="container w-full py-6 md:py-10 lg:py-16 mt-0 md:mt-4 lg:-mt-12 mb-0 md:mb-4 lg:-mb-16 ">
+    <div className="max-w-full space-y-4 ">
+      <div className="flex items-center justify-between gap-4 md:gap-6 flex-row ">
+        
+        {/* LEFT SIDE */}
+        <div className="flex-1 space-y-3 w-full md:w-[40%]">
+          
+          {/* MOVED BADGE HERE */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 bg-primary/10 text-primary text-xs sm:text-sm md:text-base font-semibold px-3 sm:px-4 py-1 sm:py-1.5 rounded-full relative -top-2 sm:-top-4 md:-top-2 whitespace-nowrap"
+          >
+            <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 " /> Delivery in 10 minutes
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="font-display text-2xl sm:text-3xl md:text-5xl font-bold leading-tight -mt-4"
+          >
+            Groceries delivered{" "}
+            <span className="gradient-text -mt-4">faster than ever</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-md"
+          >
+            Fresh products, daily essentials, and more — at your door in minutes.
+          </motion.p>
         </div>
-      </section>
+
+        {/* RIGHT SIDE */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="flex flex-col items-end w-full md:max-w-150 "
+        >
+          <div className="w-full h-50 overflow-hidden scale-100 sm:scale-100 md:scale-125 lg:scale-150 transition-transform duration-300">
+            <img
+              src={banner}
+              alt="Groceries"
+              className="w-full h-full object-contain"
+            />
+          </div>
+
+          
+        </motion.div>
+
+      </div>
+      <div className="mt-6 w-full flex justify-center md:hidden">
+  <SearchBar />
+</div>
+    </div>
+  </div>
+</section>
 
       {/* ── Super Categories ─────────────────────────────────── */}
       <section className="container mt-6 mb-2">
@@ -106,8 +131,8 @@ const Index = () => {
               transition={{ delay: i * 0.07 }}
             >
               <Link
-                to={`/products?superCategory=${sc.id}`}
-                className={`glass-card flex items-center gap-3 px-4 py-3 bg-gradient-to-br ${sc.gradient} hover:scale-[1.03] transition-transform cursor-pointer`}
+                to={sc.id === "grocery" ? "/grocery" : `/products?superCategory=${sc.id}`}
+                className={`glass-card flex items-center gap-3 px-4 py-3 bg-linear-to-br ${sc.gradient} hover:scale-[1.03] transition-transform cursor-pointer`}
               >
                 <div
                   className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
