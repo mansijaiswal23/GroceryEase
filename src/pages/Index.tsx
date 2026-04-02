@@ -56,8 +56,9 @@ const Index = () => {
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section
   className="relative overflow-hidden w-full"
-  style={{ background: "var(--gradient-hero)" }}
+  style={{ background: "linear-gradient(135deg, #ecfdf5 10%, #d1fae5 40%, #f0fdf4 70%, #fef9c3 100%)" }}
 >
+  
   <div className="container w-full py-6 md:py-10 lg:py-16 mt-0 md:mt-4 lg:-mt-12 mb-0 md:mb-4 lg:-mb-16 ">
     <div className="max-w-full space-y-4 ">
       <div className="flex items-center justify-between gap-4 md:gap-6 flex-row ">
@@ -99,13 +100,13 @@ const Index = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="flex flex-col items-end w-full md:max-w-150 "
+          className="flex flex-col items-end w-full md:w-[60%] lg:w-[55%] "
         >
-          <div className="w-full h-50 overflow-hidden scale-100 sm:scale-100 md:scale-125 lg:scale-150 transition-transform duration-300">
+          <div className="w-full h-50 overflow-hidden flex items-center justify-center">
             <img
               src={banner}
               alt="Groceries"
-              className="w-full h-full object-contain"
+              className="object-contain transform scale-105 md:scale-150 lg:scale-105"
             />
           </div>
 

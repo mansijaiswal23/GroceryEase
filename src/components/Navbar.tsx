@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import {  MapPin, Menu, X } from "lucide-react";
-import { RiUserFill,RiShoppingBag4Fill   } from '@remixicon/react';
+import { MapPin, Menu, X } from "lucide-react";
+import { RiUserFill, RiShoppingBag4Fill } from '@remixicon/react';
 
 import { useCart } from "../../src/context/CartContext";
 import SearchBar from "../../src/components/SearchBar";
@@ -40,21 +40,19 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* User / Login — visible on all screen sizes */}
             <Link
               to="/dashboard"
               className="flex items-center gap-1.5 p-2 rounded-xl hover:bg-muted transition-colors"
             >
-              <RiUserFill   className="w-5 h-5" />
+              <RiUserFill className="w-5 h-5" />
               <span className="text-sm font-medium">Login</span>
             </Link>
 
-            {/* Cart — visible on all screen sizes */}
             <button
               onClick={() => setIsCartOpen(true)}
               className="relative flex items-center gap-1.5 p-2 rounded-xl hover:bg-muted transition-colors"
             >
-              <RiShoppingBag4Fill   className="w-5 h-5" />
+              <RiShoppingBag4Fill className="w-5 h-5" />
               <span className="text-sm font-medium">My Cart</span>
               <AnimatePresence>
                 {totalItems > 0 && (
@@ -70,6 +68,7 @@ const Navbar = () => {
               </AnimatePresence>
             </button>
 
+            {/* Mobile menu toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-xl hover:bg-muted transition-colors"
@@ -78,6 +77,56 @@ const Navbar = () => {
             </button>
           </div>
         </div>
+
+        {/* ── Mobile dropdown menu ── THIS WAS MISSING ── */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: "easeInOut" }}
+              className="md:hidden overflow-hidden border-t border-border/40 bg-background"
+            >
+              <div className="container py-4 flex flex-col gap-4">
+
+                {/* Search bar */}
+                <SearchBar />
+
+                {/* Delivery info */}
+                <div className="flex items-center gap-1.5 text-sm text-muted-foreground px-1">
+                  <MapPin className="w-4 h-4 text-primary shrink-0" />
+                  <span>Deliver to <strong className="text-foreground">Home</strong></span>
+                  <span className="text-primary text-xs font-semibold">• 10 min</span>
+                </div>
+
+                {/* Nav links */}
+                <div className="flex flex-col gap-1">
+                  {[
+                    { to: "/", icon: "🏠", label: "Home" },
+                    { to: "/products", icon: "📦", label: "Browse Products" },
+                    { to: "/cart", icon: "🛒", label: "My Cart" },
+                    { to: "/dashboard", icon: "👤", label: "Account" },
+                  ].map(item => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors text-sm font-medium
+                        ${location.pathname === item.to
+                          ? "bg-primary/10 text-primary"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        }`}
+                    >
+                      <span className="text-base">{item.icon}</span>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.header>
 
       {/* Mobile bottom nav */}

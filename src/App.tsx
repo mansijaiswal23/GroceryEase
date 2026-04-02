@@ -15,6 +15,10 @@ import Checkout from "./pages/Checkout";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 import GroceryKitchen from "@/pages/GroceryKitchen";
+import ScrollToTop from "@/components/ui/ScrollToTop";
+import DetailedCategoryPage from "@/pages/DetailedCategoryPage";
+
+
 
 
 const queryClient = new QueryClient();
@@ -26,9 +30,11 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+        <ScrollToTop />
           <Navbar />
           <CartDrawer />
           <Routes>
+            
             <Route path="/" element={<Index />} />
             <Route path="/products" element={<Products />} />
             <Route path="/product/:id" element={<ProductDetail />} />
@@ -37,6 +43,7 @@ const App = () => (
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="*" element={<NotFound />} />
             <Route path="/grocery" element={<GroceryKitchen />} />
+            <Route path="/category/:categoryId" element={<DetailedCategoryPage />} />
 
           </Routes>
           <Footer />

@@ -14,7 +14,7 @@ const SectionHeader = ({ title, subtitle, link }: { title: string; subtitle?: st
       {subtitle && <p className="text-sm text-muted-foreground mt-0.5">{subtitle}</p>}
     </div>
     {link && (
-      <Link to={link} className="text-primary text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
+      <Link to={`/category/${link}`} className="text-primary text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
         View All <ArrowRight className="w-4 h-4" />
       </Link>
     )}

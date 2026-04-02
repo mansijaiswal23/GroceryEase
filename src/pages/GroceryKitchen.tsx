@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, ChevronRight, Search, Menu, X } from "lucide-react";
 import { grocerySubCategories, getGroceryBySubCategory } from "@/data/mockData";
 import ProductCard from "@/components/ProductCard";
 
 const GroceryKitchen = () => {
   const [activeSubCat, setActiveSubCat] = useState(grocerySubCategories[0].id);
   const [searchQuery, setSearchQuery] = useState("");
+  const [drawerOpen, setDrawerOpen] = useState(false); // 👈 new state
 
   const activeMeta = grocerySubCategories.find(s => s.id === activeSubCat)!;
   const allProducts = getGroceryBySubCategory(activeSubCat);
@@ -18,8 +19,52 @@ const GroceryKitchen = () => {
       )
     : allProducts;
 
+  const handleSubCatSelect = (id: string) => {
+    setActiveSubCat(id);
+    setSearchQuery("");
+    setDrawerOpen(false); // close drawer on selection
+  };
+
+  // Shared sidebar content — used in both desktop sidebar and mobile drawer
+  const SidebarContent = () => (
+    <div className="flex flex-col gap-0.5 py-3">
+      {grocerySubCategories.map(sc => {
+        const isActive = sc.id === activeSubCat;
+        return (
+          <button
+            key={sc.id}
+            onClick={() => handleSubCatSelect(sc.id)}
+            className={`flex items-center gap-2.5 px-4 py-2.5 text-left transition-all relative
+              ${isActive
+                ? "bg-primary/8 text-foreground font-semibold"
+                : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+              }`}
+          >
+            {isActive && (
+              <motion.div
+                layoutId="sidebar-indicator"
+                className="absolute left-0 top-1 bottom-1 w-0.5 rounded-r-full bg-primary"
+              />
+            )}
+            <span
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0"
+              style={{ background: isActive ? `${sc.color}18` : "transparent" }}
+            >
+              {sc.emoji}
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs leading-tight truncate">{sc.name}</p>
+              <p className="text-[10px] text-muted-foreground/70">{sc.count} items</p>
+            </div>
+            {isActive && <ChevronRight className="w-3 h-3 ml-auto shrink-0 text-primary" />}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
-    <div className="min-h-screen pb-24 md:pb-8">
+    <div className="min-h-screen pb-8">
       {/* ── Top bar ──────────────────────────────────────────── */}
       <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="container flex items-center gap-3 py-3">
@@ -47,8 +92,13 @@ const GroceryKitchen = () => {
               className="pl-8 pr-4 py-1.5 text-sm rounded-xl bg-muted border-0 outline-none focus:ring-2 focus:ring-primary/30 w-48"
             />
           </div>
-          <button className="flex items-center justify-center w-9 h-9 rounded-xl bg-muted hover:bg-muted/80 transition-colors shrink-0">
-            <SlidersHorizontal className="w-4 h-4" />
+          
+          {/* 👇 Mobile menu button — only visible on small screens */}
+          <button
+            onClick={() => setDrawerOpen(true)}
+            className="md:hidden flex items-center justify-center w-9 h-9 rounded-xl bg-muted hover:bg-muted/80 transition-colors shrink-0"
+          >
+            <Menu className="w-4 h-4" />
           </button>
         </div>
         {/* Mobile search */}
@@ -65,64 +115,50 @@ const GroceryKitchen = () => {
         </div>
       </div>
 
-      <div className="flex">
-        {/* ── Sidebar (desktop) / Bottom tab row (mobile) ──────── */}
-
-        {/* DESKTOP SIDEBAR */}
-        <aside className="hidden md:flex flex-col w-52 shrink-0 sticky top-18.25 h-[calc(100vh-73px)] overflow-y-auto border-r border-border/40 bg-background/60 py-3 gap-0.5">
-          {grocerySubCategories.map(sc => {
-            const isActive = sc.id === activeSubCat;
-            return (
-              <button
-                key={sc.id}
-                onClick={() => { setActiveSubCat(sc.id); setSearchQuery(""); }}
-                className={`flex items-center gap-2.5 px-4 py-2.5 text-left transition-all relative
-                  ${isActive
-                    ? "bg-primary/8 text-foreground font-semibold"
-                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-                  }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="sidebar-indicator"
-                    className="absolute left-0 top-1 bottom-1 w-0.5 rounded-r-full bg-primary"
-                  />
-                )}
-                <span
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0"
-                  style={{ background: isActive ? `${sc.color}18` : "transparent" }}
-                >
-                  {sc.emoji}
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs leading-tight truncate">{sc.name}</p>
-                  <p className="text-[10px] text-muted-foreground/70">{sc.count} items</p>
-                </div>
-                {isActive && <ChevronRight className="w-3 h-3 ml-auto shrink-0 text-primary" />}
-              </button>
-            );
-          })}
-        </aside>
-
-        {/* MOBILE HORIZONTAL TABS */}
-        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border/50 pb-safe">
-          <div className="flex gap-1 overflow-x-auto scrollbar-hide px-3 py-2">
-            {grocerySubCategories.map(sc => {
-              const isActive = sc.id === activeSubCat;
-              return (
+      {/* ── Mobile Drawer ─────────────────────────────────────── */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setDrawerOpen(false)}
+              className="md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+            />
+            {/* Drawer panel */}
+            <motion.div
+              key="drawer"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              className="md:hidden fixed top-0 left-0 z-50 h-full w-64 bg-background border-r border-border/50 overflow-y-auto shadow-xl"
+            >
+              {/* Drawer header */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-border/40">
+                <p className="font-semibold text-sm">Categories</p>
                 <button
-                  key={sc.id}
-                  onClick={() => { setActiveSubCat(sc.id); setSearchQuery(""); }}
-                  className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl shrink-0 transition-all text-center
-                    ${isActive ? "bg-primary/10 text-primary" : "text-muted-foreground"}`}
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-center w-8 h-8 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
                 >
-                  <span className="text-base">{sc.emoji}</span>
-                  <span className="text-[9px] font-medium leading-tight max-w-13 truncate">{sc.name}</span>
+                  <X className="w-4 h-4" />
                 </button>
-              );
-            })}
-          </div>
-        </div>
+              </div>
+              <SidebarContent />
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      <div className="flex">
+        {/* ── Desktop Sidebar ──────────────────────────────────── */}
+        <aside className="hidden md:flex flex-col w-52 shrink-0 sticky top-18.25 h-[calc(100vh-73px)] overflow-y-auto border-r border-border/40 bg-background/60">
+          <SidebarContent />
+        </aside>
 
         {/* ── Main content ─────────────────────────────────────── */}
         <main className="flex-1 min-w-0">
@@ -155,7 +191,7 @@ const GroceryKitchen = () => {
               </div>
 
               {/* Products grid */}
-              <div className="px-4 md:px-6 pt-5 pb-28 md:pb-8">
+              <div className="px-4 md:px-6 pt-5 pb-8">
                 {filtered.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-20 text-center gap-3">
                     <span className="text-5xl">🔍</span>
